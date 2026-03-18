@@ -7,11 +7,7 @@ class Navbar extends StatefulWidget {
   final Function(int) onNavTap;
   final int activeIndex;
 
-  const Navbar({
-    super.key,
-    required this.onNavTap,
-    required this.activeIndex,
-  });
+  const Navbar({super.key, required this.onNavTap, required this.activeIndex});
 
   @override
   State<Navbar> createState() => _NavbarState();
@@ -25,12 +21,12 @@ class _NavbarState extends State<Navbar> {
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: isDesktop ? 100 : 20,
-        vertical: 20,
+        vertical: isDesktop ? 16 : 12,
       ),
       decoration: BoxDecoration(
-        color: AppColors.lightGray.withOpacity(0.98),
+        color: AppColors.black,
         border: Border(
-          bottom: BorderSide(color: AppColors.dividerColor.withOpacity(0.1)),
+          bottom: BorderSide(color: AppColors.white.withOpacity(0.1)),
         ),
       ),
       child: Row(
@@ -42,16 +38,23 @@ class _NavbarState extends State<Navbar> {
               onTap: () => widget.onNavTap(0),
               child: Image.asset(
                 'assets/images/logo_1.png',
-                height: 80,
+                height: isDesktop ? 60 : 50,
                 fit: BoxFit.contain,
                 errorBuilder: (context, error, stackTrace) {
                   return Row(
                     children: [
-                      const Icon(Icons.grid_view_rounded, color: AppColors.black, size: 24),
+                      const Icon(
+                        Icons.grid_view_rounded,
+                        color: AppColors.black,
+                        size: 24,
+                      ),
                       const SizedBox(width: 10),
                       Text(
                         'Urban Black',
-                        style: AppTextStyles.h3.copyWith(fontSize: 20, fontWeight: FontWeight.w800),
+                        style: AppTextStyles.h3.copyWith(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                     ],
                   );
@@ -69,34 +72,35 @@ class _NavbarState extends State<Navbar> {
             ),
             _NavLink(
               title: 'Services',
-              isActive: widget.activeIndex == 1,
-              onTap: () => widget.onNavTap(1),
-            ),
-            _NavLink(
-              title: 'Drivers',
-              isActive: widget.activeIndex == 4, 
-              onTap: () => widget.onNavTap(4),
-            ),
-            _NavLink(
-              title: 'Safety',
-              isActive: widget.activeIndex == 2, // Assuming Safety mapping
+              isActive: widget.activeIndex == 2,
               onTap: () => widget.onNavTap(2),
             ),
             _NavLink(
+              title: 'Safety',
+              isActive: widget.activeIndex == 3,
+              onTap: () => widget.onNavTap(3),
+            ),
+            _NavLink(
+              title: 'Drivers',
+              isActive: widget.activeIndex == 4,
+              onTap: () => widget.onNavTap(4),
+            ),
+            _NavLink(
+              title: 'About Us',
+              isActive: widget.activeIndex == 5,
+              onTap: () => widget.onNavTap(5),
+            ),
+            _NavLink(
               title: 'Contact',
-              isActive: widget.activeIndex >= 6,
-              onTap: () => widget.onNavTap(6),
+              isActive: widget.activeIndex == 7,
+              onTap: () => widget.onNavTap(7),
             ),
             const SizedBox(width: 20),
             // Book Now Pill Button
-            _NavButton(
-              text: 'Book Now',
-              onPressed: () => widget.onNavTap(5),
-            ),
-          ]
- else
+            _NavButton(text: 'Book Now', onPressed: () => widget.onNavTap(6)),
+          ] else
             IconButton(
-              icon: const Icon(Icons.menu),
+              icon: const Icon(Icons.menu, color: AppColors.white),
               onPressed: () {
                 // Mobile drawer placeholder
               },
@@ -138,7 +142,10 @@ class _NavLinkState extends State<_NavLink> {
           child: Text(
             widget.title,
             style: AppTextStyles.navLink.copyWith(
-              color: (isHovered || widget.isActive) ? AppColors.black : AppColors.black,
+              color: (isHovered || widget.isActive)
+                  ? AppColors.white
+                  : AppColors.white.withOpacity(0.7),
+              fontSize: 16,
               fontWeight: widget.isActive ? FontWeight.w600 : FontWeight.w500,
             ),
           ),
@@ -169,11 +176,15 @@ class _NavButtonState extends State<_NavButton> {
       child: OutlinedButton(
         onPressed: widget.onPressed,
         style: OutlinedButton.styleFrom(
-          side: BorderSide(color: isHovered ? AppColors.black : AppColors.dividerColor),
+          side: BorderSide(
+            color: isHovered
+                ? AppColors.white
+                : AppColors.white.withOpacity(0.8),
+          ),
           shape: const StadiumBorder(),
           padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
-          backgroundColor: isHovered ? AppColors.black : Colors.transparent,
-          foregroundColor: isHovered ? AppColors.white : AppColors.black,
+          backgroundColor: isHovered ? AppColors.white : Colors.transparent,
+          foregroundColor: isHovered ? AppColors.black : AppColors.white,
         ),
         child: Text(
           widget.text,

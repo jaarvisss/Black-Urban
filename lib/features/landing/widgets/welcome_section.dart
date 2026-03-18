@@ -4,6 +4,7 @@ import 'package:responsive_framework/responsive_framework.dart';
 import '../../../shared/widgets/section_header.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../core/theme/app_dimensions.dart';
 
 class WelcomeSection extends StatefulWidget {
   const WelcomeSection({super.key});
@@ -29,14 +30,20 @@ class _WelcomeSectionState extends State<WelcomeSection> {
         final maxScroll = _scrollController.position.maxScrollExtent;
         final currentScroll = _scrollController.offset;
         
-        // Scroll to the end of the duplicated list
-        await _scrollController.animateTo(
-          maxScroll,
-          duration: Duration(milliseconds: (maxScroll - currentScroll).toInt() * 8),
-          curve: Curves.linear,
-        );
+        // Use a more predictable speed
+        const speed = 40.0; // pixels per second
+        final remainingDistance = maxScroll - currentScroll;
+        final durationMs = (remainingDistance / speed * 1000).toInt();
+
+        if (durationMs > 0) {
+          await _scrollController.animateTo(
+            maxScroll,
+            duration: Duration(milliseconds: durationMs),
+            curve: Curves.linear,
+          );
+        }
         
-        // Instant reset to the start
+        // Seamless reset
         if (!_isDisposed && _scrollController.hasClients) {
           _scrollController.jumpTo(0);
         }
@@ -57,7 +64,6 @@ class _WelcomeSectionState extends State<WelcomeSection> {
   Widget build(BuildContext context) {
     final isDesktop = ResponsiveBreakpoints.of(context).isDesktop;
     
-    // Define steps once to duplicate
     final steps = [
       _InfoCard(
         icon: Icons.file_download_outlined,
@@ -105,14 +111,14 @@ class _WelcomeSectionState extends State<WelcomeSection> {
       width: double.infinity,
       color: AppColors.black,
       padding: EdgeInsets.symmetric(
-        vertical: isDesktop ? 80 : 60, 
-        horizontal: 0, // Full width for better marquee look
+        vertical: isDesktop ? AppDimensions.sectionPaddingDesktop : AppDimensions.sectionPaddingMobile, 
+        horizontal: 0,
       ),
       child: Column(
         children: [
-          // Header Section (Padded horizontally)
+          // Header Section
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 40),
+            padding: EdgeInsets.symmetric(horizontal: isDesktop ? 40 : 20),
             child: Column(
               children: [
                 const SectionHeader(
@@ -124,7 +130,7 @@ class _WelcomeSectionState extends State<WelcomeSection> {
               ],
             ),
           ),
-          const SizedBox(height: 40),
+          const SizedBox(height: 60),
           
           SingleChildScrollView(
             controller: _scrollController,
@@ -133,8 +139,8 @@ class _WelcomeSectionState extends State<WelcomeSection> {
             child: Row(
               children: [
                 ...steps,
-                ...steps, // Duplicate for seamless loop
-                ...steps, // Trip-duplicate to handle very wide screens
+                ...steps,
+                ...steps,
               ],
             ).animate(delay: 400.ms).fadeIn(duration: 1200.ms).slideX(begin: 0.05),
           ),
@@ -154,7 +160,10 @@ class _StepLine extends StatelessWidget {
       width: 60,
       height: 2,
       margin: const EdgeInsets.symmetric(horizontal: 16),
-      color: Colors.white24,
+      decoration: BoxDecoration(
+        color: Colors.white10,
+        borderRadius: BorderRadius.circular(10),
+      ),
     ).animate().fadeIn(delay: delay.ms).scaleX(begin: 0, alignment: Alignment.centerLeft);
   }
 }
@@ -188,22 +197,28 @@ class _InfoCardState extends State<_InfoCard> {
       onExit: (_) => setState(() => isHovered = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
-        width: 260,
-        height: 240,
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-        transform: Matrix4.translationValues(0, isHovered ? -10 : 0, 0),
+        width: 280,
+        height: 260,
+        padding: const EdgeInsets.all(AppDimensions.cardPadding),
+        margin: const EdgeInsets.symmetric(vertical: 20),
+        transform: Matrix4.translationValues(0, isHovered ? -12 : 0, 0),
         decoration: BoxDecoration(
           color: AppColors.white,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(AppDimensions.cardBorderRadius),
           border: Border.all(
-            color: isHovered ? AppColors.black : AppColors.dividerColor,
-            width: isHovered ? 2 : 1,
+            color: isHovered ? AppColors.white : AppColors.dividerColor.withOpacity(0.1),
+            width: 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(isHovered ? 0.08 : 0.04),
-              blurRadius: isHovered ? 25 : 20,
-              offset: Offset(0, isHovered ? 12 : 10),
+              color: Colors.white.withOpacity(isHovered ? 0.1 : 0.0),
+              blurRadius: 30,
+              offset: const Offset(0, 15),
+            ),
+            BoxShadow(
+              color: Colors.black.withOpacity(isHovered ? 0.15 : 0.05),
+              blurRadius: 20,
+              offset: const Offset(0, 10),
             ),
           ],
         ),
@@ -211,30 +226,38 @@ class _InfoCardState extends State<_InfoCard> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
-              width: 64,
-              height: 64,
+              width: 72,
+              height: 72,
               decoration: BoxDecoration(
                 color: widget.iconBgColor,
                 shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: widget.iconBgColor.withOpacity(0.3),
+                    blurRadius: 15,
+                    offset: const Offset(0, 5),
+                  ),
+                ],
               ),
               child: Icon(
                 widget.icon,
-                size: 30,
+                size: 32,
                 color: AppColors.black.withOpacity(0.8),
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 24),
             Text(
               widget.title,
-              style: AppTextStyles.h3,
+              style: AppTextStyles.h3.copyWith(fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 12),
             Text(
               widget.description,
               textAlign: TextAlign.center,
               style: AppTextStyles.bodyMedium.copyWith(
-                height: 1.4,
-                fontSize: 13,
+                height: 1.5,
+                fontSize: 14,
+                color: AppColors.black.withOpacity(0.6),
               ),
             ),
           ],

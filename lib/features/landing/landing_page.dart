@@ -4,6 +4,7 @@ import 'widgets/welcome_section.dart';
 import 'widgets/services_section.dart';
 import 'widgets/safety_section.dart';
 import 'widgets/experience_section.dart';
+import 'widgets/why_choose_us_section.dart';
 import 'widgets/cta_section.dart';
 import 'widgets/footer_section.dart';
 import '../../shared/widgets/navbar.dart';
@@ -17,7 +18,7 @@ class LandingPage extends StatefulWidget {
 
 class _LandingPageState extends State<LandingPage> {
   final ScrollController _scrollController = ScrollController();
-  final List<GlobalKey> _sectionKeys = List.generate(7, (index) => GlobalKey());
+  final List<GlobalKey> _sectionKeys = List.generate(8, (index) => GlobalKey());
   int _activeIndex = 0;
 
   @override
@@ -42,8 +43,10 @@ class _LandingPageState extends State<LandingPage> {
       index = 4;
     } else if (offset < 4600) {
       index = 5;
-    } else {
+    } else if (offset < 5400) {
       index = 6;
+    } else {
+      index = 7;
     }
 
     if (index != _activeIndex) {
@@ -82,8 +85,9 @@ class _LandingPageState extends State<LandingPage> {
                 ServicesSection(key: _sectionKeys[2]),
                 SafetySection(key: _sectionKeys[3]),
                 ExperienceSection(key: _sectionKeys[4]),
-                CTASection(key: _sectionKeys[5]),
-                FooterSection(key: _sectionKeys[6]),
+                WhyChooseUsSection(key: _sectionKeys[5]),
+                CTASection(key: _sectionKeys[6]),
+                FooterSection(key: _sectionKeys[7]),
               ],
             ),
           ),

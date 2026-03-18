@@ -3,7 +3,6 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
-
 import '../../../shared/widgets/info_popup.dart';
 
 class FooterSection extends StatelessWidget {
@@ -15,30 +14,39 @@ class FooterSection extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      color: AppColors.lightGray,
+      color: AppColors.black,
       padding: EdgeInsets.symmetric(
-        vertical: 80,
-        horizontal: isDesktop ? 80 : 20,
+        vertical: isDesktop ? 100 : 80,
+        horizontal: isDesktop ? 80 : 24,
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ResponsiveRowColumn(
             layout: isDesktop ? ResponsiveRowColumnType.ROW : ResponsiveRowColumnType.COLUMN,
             rowCrossAxisAlignment: CrossAxisAlignment.start,
-            rowSpacing: 40,
-            columnSpacing: 40,
+            columnCrossAxisAlignment: CrossAxisAlignment.start,
+            rowSpacing: 60,
+            columnSpacing: 60,
             children: [
-              // Brand
+              // Brand Logo & Description
               ResponsiveRowColumnItem(
                 rowFlex: 3,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(
-                      width: 450,
-                      child: Text(
-                        'Urban Taxi Ride is an intercity shared taxi service providing safe, affordable and reliable travel between cities. Our platform is designed for daily commuters, students, senior citizens, and working professionals who need dependable intercity transportation with transparent pricing and verified drivers.',
-                        style: AppTextStyles.bodyMedium.copyWith(color: AppColors.black, height: 1.6),
+                    Image.asset(
+                      'assets/images/logo_1.png',
+                      height: isDesktop ? 120 : 100, // Adjusted for mobile
+                      fit: BoxFit.contain,
+                    ),
+                    const SizedBox(height: 32),
+                    Text(
+                      'Urban Taxi Ride is an intercity shared taxi service providing safe, affordable and reliable travel between cities. Our platform is designed for daily commuters, students, senior citizens, and working professionals who need dependable intercity transportation with transparent pricing and verified drivers.',
+                      style: AppTextStyles.bodyMedium.copyWith(
+                        color: AppColors.white.withOpacity(0.6), 
+                        height: 1.8,
+                        fontSize: 15,
                       ),
                     ),
                   ],
@@ -49,7 +57,14 @@ class FooterSection extends StatelessWidget {
                 rowFlex: 1,
                 child: _FooterColumn(
                   title: 'Information',
-                  links: const ['Home', 'About Us', 'Terms & Conditions', 'Privacy Policy', 'Cancellation & Refund', 'FAQ'],
+                  links: const [
+                    'Home',
+                    'About Us',
+                    'Terms & Conditions',
+                    'Privacy Policy',
+                    'Cancellation & Refund',
+                    'FAQ'
+                  ],
                 ),
               ),
               // Contact Us
@@ -60,29 +75,35 @@ class FooterSection extends StatelessWidget {
                   children: [
                     Text(
                       'Contact Us',
-                      style: AppTextStyles.h3.copyWith(color: AppColors.black, fontSize: 18),
+                      style: AppTextStyles.h3.copyWith(
+                        color: AppColors.white, 
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                     const SizedBox(height: 32),
                     Text(
                       'Maha Urban Taxi Ride Private Limited',
-                      style: AppTextStyles.bodyLarge.copyWith(color: AppColors.black, fontWeight: FontWeight.bold),
+                      style: AppTextStyles.bodyLarge
+                          .copyWith(color: AppColors.white, fontWeight: FontWeight.w800, fontSize: 16),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 8),
                     Text(
                       'DEPARTMENTAL OFFICE',
-                      style: AppTextStyles.bodyMedium.copyWith(color: AppColors.black, fontSize: 11, letterSpacing: 0.5),
+                      style: AppTextStyles.bodyMedium
+                          .copyWith(color: AppColors.white.withOpacity(0.4), fontSize: 11, letterSpacing: 1.2, fontWeight: FontWeight.w600),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 24),
                     _ContactInfoItem(
                       icon: Icons.location_on_rounded,
                       text: '1038, Gera Imperium Rise, Opp. Wipro Circle, Rajiv Gandhi Infotech Park, Hinjewadi Phase 2, Pune - 411057 (Maha) India',
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 20),
                     _ContactInfoItem(
                       icon: Icons.phone_rounded,
                       text: '08411887118',
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 20),
                     _ContactInfoItem(
                       icon: Icons.email_rounded,
                       text: 'support@urbanride.ltd',
@@ -91,73 +112,91 @@ class FooterSection extends StatelessWidget {
                 ),
               ),
             ],
-          ).animate().fadeIn(delay: 200.ms),
+          ).animate().fadeIn(duration: 800.ms),
           const SizedBox(height: 80),
-          const Divider(color: AppColors.dividerColor),
-          const SizedBox(height: 40),
-          // Bottom Bar
-          ResponsiveRowColumn(
-            layout: isDesktop ? ResponsiveRowColumnType.ROW : ResponsiveRowColumnType.COLUMN,
-            columnCrossAxisAlignment: CrossAxisAlignment.start,
-            rowSpacing: 20,
-            columnSpacing: 10,
-            children: [
-              ResponsiveRowColumnItem(
-                child: Text(
-                  '© 2026 Urban Taxi Ride. All rights reserved.  Last Updated: 15 March 2026',
-                  style: AppTextStyles.bodyMedium.copyWith(color: AppColors.black, fontSize: 11),
+          Divider(color: AppColors.white.withOpacity(0.1), thickness: 1),
+          const SizedBox(height: 48),
+          
+          // Refined Bottom Bar for "In-Line" Mobile Look
+          if (isDesktop) 
+            Row(
+              children: [
+                Text(
+                  '© 2026 Urban Taxi Ride. All rights reserved.',
+                  style: AppTextStyles.bodyMedium.copyWith(color: AppColors.white.withOpacity(0.4), fontSize: 12),
                 ),
-              ),
-              if (isDesktop) const ResponsiveRowColumnItem(child: Spacer()),
-              ResponsiveRowColumnItem(
-                child: Text(
-                  'Visitors: 4,592   |   Version: 1.0.0',
-                  style: AppTextStyles.bodyMedium.copyWith(color: AppColors.black, fontSize: 11),
+                const SizedBox(width: 40),
+                Text(
+                  'Last Updated: 18 March 2026',
+                  style: AppTextStyles.bodyMedium.copyWith(color: AppColors.white.withOpacity(0.4), fontSize: 12),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 40),
+                const Spacer(),
+                Text(
+                  'Visitors: 12,592',
+                  style: AppTextStyles.bodyMedium.copyWith(color: AppColors.white.withOpacity(0.4), fontSize: 12),
+                ),
+                const SizedBox(width: 40),
+                Text(
+                  'Version: 1.2.0',
+                  style: AppTextStyles.bodyMedium.copyWith(color: AppColors.white.withOpacity(0.4), fontSize: 12),
+                ),
+              ],
+            )
+          else 
+            Wrap(
+              spacing: 24,
+              runSpacing: 12,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  '© 2026 Urban Taxi Ride.',
+                  style: AppTextStyles.bodyMedium.copyWith(color: AppColors.white.withOpacity(0.4), fontSize: 11),
+                ),
+                Text(
+                  'Last Updated: 18 March 2026',
+                  style: AppTextStyles.bodyMedium.copyWith(color: AppColors.white.withOpacity(0.4), fontSize: 11),
+                ),
+                Text(
+                  'Visitors: 12,592',
+                  style: AppTextStyles.bodyMedium.copyWith(color: AppColors.white.withOpacity(0.4), fontSize: 11),
+                ),
+                Text(
+                  'Version: 1.2.0',
+                  style: AppTextStyles.bodyMedium.copyWith(color: AppColors.white.withOpacity(0.4), fontSize: 11),
+                ),
+              ],
+            ),
+            
+          const SizedBox(height: 100),
           Center(
-            child: Opacity(
-              opacity: 0.6,
-              child: Column(
-                children: [
-                  Image.asset(
-                    'assets/images/logo_2.png',
-                    height: 120,
-                    fit: BoxFit.contain,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Column(
-                        children: [
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(Icons.hub_outlined, color: AppColors.black, size: 20),
-                              const SizedBox(width: 8),
-                              Text(
-                                'ThynkTech INDIA',
-                                style: AppTextStyles.h3.copyWith(
-                                    color: AppColors.black, fontSize: 16, letterSpacing: 1),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            'Powered by ThynkTech India',
-                            style: AppTextStyles.bodyMedium.copyWith(
-                                color: AppColors.black, fontSize: 10),
-                          ),
-                        ],
-                      );
-                    },
+            child: Column(
+              children: [
+                Image.asset(
+                  'assets/images/logo_2.png',
+                  height: isDesktop ? 240 : 180, // Slightly tuned for mobile
+                  fit: BoxFit.contain,
+                ).animate().fadeIn(delay: 500.ms).scale(begin: const Offset(0.9, 0.9)),
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: AppColors.white.withOpacity(0.05),
+                    borderRadius: BorderRadius.circular(20),
                   ),
-                ],
-              ),
+                  child: Text(
+                    'Powered by ThynkTech India',
+                    style: AppTextStyles.bodyMedium.copyWith(
+                      color: AppColors.white.withOpacity(0.4),
+                      fontSize: 11,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
-      ),
+      )
     );
   }
 }
@@ -186,7 +225,6 @@ class _FooterColumn extends StatelessWidget {
         InfoPopup.show(context, 'Frequently Asked Questions', InfoContent.faq);
         break;
       default:
-        // Home or others can stay as is or handle differently
         break;
     }
   }
@@ -198,23 +236,56 @@ class _FooterColumn extends StatelessWidget {
       children: [
         Text(
           title,
-          style: AppTextStyles.bodyLarge.copyWith(color: AppColors.black, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 25),
-        ...links.map((link) => Padding(
-          padding: const EdgeInsets.only(bottom: 15),
-          child: MouseRegion(
-            cursor: SystemMouseCursors.click,
-            child: GestureDetector(
-              onTap: () => _handleLinkTap(context, link),
-              child: Text(
-                link,
-                style: AppTextStyles.bodyMedium.copyWith(color: AppColors.black),
-              ),
-            ),
+          style: AppTextStyles.bodyLarge.copyWith(
+            color: AppColors.white, 
+            fontWeight: FontWeight.w800,
+            fontSize: 18,
           ),
+        ),
+        const SizedBox(height: 32),
+        ...links.map((link) => _FooterLink(
+          text: link,
+          onTap: () => _handleLinkTap(context, link),
         )),
       ],
+    );
+  }
+}
+
+class _FooterLink extends StatefulWidget {
+  final String text;
+  final VoidCallback onTap;
+
+  const _FooterLink({required this.text, required this.onTap});
+
+  @override
+  State<_FooterLink> createState() => _FooterLinkState();
+}
+
+class _FooterLinkState extends State<_FooterLink> {
+  bool isHovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: MouseRegion(
+        onEnter: (_) => setState(() => isHovered = true),
+        onExit: (_) => setState(() => isHovered = false),
+        cursor: SystemMouseCursors.click,
+        child: GestureDetector(
+          onTap: widget.onTap,
+          child: Text(
+            widget.text,
+            style: AppTextStyles.bodyMedium.copyWith(
+              color: isHovered ? AppColors.white : AppColors.white.withOpacity(0.6),
+              height: 1.4,
+              fontSize: 14,
+              decoration: isHovered ? TextDecoration.underline : TextDecoration.none,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -230,12 +301,26 @@ class _ContactInfoItem extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, color: Colors.teal[700], size: 18),
-        const SizedBox(width: 14),
+        Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: AppColors.white.withOpacity(0.05),
+            shape: BoxShape.circle,
+          ),
+          child: Icon(icon, color: AppColors.white.withOpacity(0.8), size: 16),
+        ),
+        const SizedBox(width: 16),
         Expanded(
-          child: Text(
-            text,
-            style: AppTextStyles.bodyMedium.copyWith(color: AppColors.black, height: 1.4, fontSize: 12),
+          child: Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              text,
+              style: AppTextStyles.bodyMedium.copyWith(
+                color: AppColors.white.withOpacity(0.6), 
+                height: 1.6, 
+                fontSize: 13,
+              ),
+            ),
           ),
         ),
       ],

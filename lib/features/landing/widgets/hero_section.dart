@@ -12,11 +12,16 @@ class HeroSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDesktop = ResponsiveBreakpoints.of(context).isDesktop;
+    final screenHeight = MediaQuery.sizeOf(context).height;
+
+    // Added top padding for mobile to account for sticky Navbar
+    final topPadding = isDesktop ? 0.0 : 80.0;
 
     return Container(
       width: double.infinity,
-      height: isDesktop ? 800 : null,
+      height: isDesktop ? screenHeight.clamp(700, 900) : null,
       color: AppColors.lightGray,
+      padding: EdgeInsets.only(top: topPadding),
       child: ResponsiveRowColumn(
         layout: isDesktop
             ? ResponsiveRowColumnType.ROW
@@ -26,8 +31,11 @@ class HeroSection extends StatelessWidget {
           ResponsiveRowColumnItem(
             rowFlex: 1,
             child: Container(
-              height: isDesktop ? 800 : 500,
-              padding: EdgeInsets.all(isDesktop ? 40 : 20),
+              height: isDesktop ? null : 320, // Slightly more compact for mobile flow
+              padding: EdgeInsets.symmetric(
+                horizontal: isDesktop ? 60 : 16,
+                vertical: isDesktop ? 60 : 20, 
+              ),
               alignment: Alignment.center,
               child: Image.asset(
                 'assets/images/hero_new.png',
@@ -38,43 +46,48 @@ class HeroSection extends StatelessWidget {
                   color: Color(0xFFE0E0E0),
                 ),
               ).animate()
-               .slideX(begin: -0.1, duration: 800.ms, curve: Curves.easeOutCubic)
-               .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), duration: 1000.ms, curve: Curves.easeOutCubic)
+               .slideX(begin: -0.1, duration: 1000.ms, curve: Curves.easeOutCubic)
+               .fadeIn(duration: 800.ms)
+               .scale(begin: const Offset(0.95, 0.95), end: const Offset(1, 1), duration: 1200.ms, curve: Curves.easeOutCubic)
                .then(delay: 200.ms)
                .animate(onPlay: (controller) => controller.repeat(reverse: true))
-               .moveY(begin: 0, end: -8, duration: 800.ms, curve: Curves.easeInOutSine),
+               .moveY(begin: 0, end: -10, duration: 2000.ms, curve: Curves.easeInOutSine),
             ),
           ),
-          // Right Content: Restructured with Booking UI
           ResponsiveRowColumnItem(
             rowFlex: 1,
             child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: isDesktop ? 80 : 20,
-                vertical: isDesktop ? 0 : 60,
-              ).copyWith(top: isDesktop ? 40 : 40),
+              padding: EdgeInsets.only(
+                left: isDesktop ? 80 : 24,
+                right: isDesktop ? 80 : 24,
+                bottom: isDesktop ? 0 : 80,
+                top: 0, 
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  if (!isDesktop) const SizedBox(height: 10),
                   Text(
                     'Ride Smarter.',
                     style: AppTextStyles.h1.copyWith(
-                      fontSize: isDesktop ? 44 : 32,
+                      fontSize: isDesktop ? 72 : 52,
                       height: 1.1,
+                      fontWeight: FontWeight.w900,
                     ),
                   ).animate().fadeIn(duration: 800.ms).slideY(begin: 0.2, curve: Curves.easeOutCubic),
-                  const SizedBox(height: 8),
                   Text(
                     'Ride Urban Black.',
                     style: AppTextStyles.h1.copyWith(
-                      fontSize: isDesktop ? 44 : 32,
+                      fontSize: isDesktop ? 72 : 52,
                       height: 1.1,
+                      fontWeight: FontWeight.w900,
+                      color: AppColors.black.withOpacity(0.9),
                     ),
                   ).animate().fadeIn(delay: 200.ms, duration: 800.ms).slideY(begin: 0.2, curve: Curves.easeOutCubic),
-                  const SizedBox(height: 32),
-                  // The New Booking Card (mimicking the user's image)
-                  const _BookingCard().animate().fadeIn(delay: 400.ms, duration: 800.ms).slideY(begin: 0.1, curve: Curves.easeOutCubic),
+                  const SizedBox(height: 40),
+                  // The New Booking Card
+                  const _BookingCard().animate().fadeIn(delay: 500.ms, duration: 1000.ms).slideY(begin: 0.1, curve: Curves.easeOutCubic),
                 ],
               ),
             ),
@@ -118,29 +131,32 @@ class _BookingCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Pickup Now Pill
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            decoration: BoxDecoration(
-              color: AppColors.lightGray,
-              borderRadius: BorderRadius.circular(100),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.access_time_filled, size: 20, color: Colors.black),
-                const SizedBox(width: 10),
-                Text(
-                  'Pickup now',
-                  style: AppTextStyles.bodyLarge.copyWith(
-                    fontWeight: FontWeight.w600,
+          // Pickup Now Pill (Now Interactive)
+          InkWell(
+            onTap: () => _launchWebApp(context),
+            borderRadius: BorderRadius.circular(100),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              decoration: BoxDecoration(
+                color: AppColors.lightGray,
+                borderRadius: BorderRadius.circular(100),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.access_time_filled, size: 20, color: Colors.black),
+                  const SizedBox(width: 10),
+                  Text(
+                    'Pickup now',
+                    style: AppTextStyles.bodyLarge.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                ),
-                const Icon(Icons.keyboard_arrow_down, size: 20, color: Colors.black),
-              ],
+                  const Icon(Icons.keyboard_arrow_down, size: 20, color: Colors.black),
+                ],
+              ),
             ),
           ),
-          const SizedBox(height: 24),
           const SizedBox(height: 24),
           // Location Fields with connection line
           Stack(
@@ -196,7 +212,7 @@ class _BookingCard extends StatelessWidget {
                     'See prices',
                     style: AppTextStyles.h3.copyWith(
                       color: AppColors.white,
-                      fontSize: 18,
+                      fontSize: 16,
                     ),
                   ),
                 ),
